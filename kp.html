@@ -513,9 +513,11 @@
 
     .trainer-photo-wrap {
       position: relative;
-      height: 280px;
+      width: 100%;
+      height: 320px;
       overflow: hidden;
       background: #222;
+      border-radius: 0;
       flex-shrink: 0;
     }
 
@@ -523,8 +525,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
+      object-position: center top;
       display: block;
+      border-radius: 0;
       transition: transform 0.4s;
     }
 
@@ -596,7 +599,7 @@
     }
 
     @media (max-width: 480px) {
-      .trainers-grid { grid-template-columns: 1fr; }
+      .trainers-grid { grid-template-columns: 1fr 1fr; }
       .trainer-photo-wrap { height: 240px; }
     }
 
@@ -869,7 +872,7 @@
     <div class="cover-brand reveal">
       <div class="badge">Академия HoReCa</div>
       <div class="cover-brand-dot"></div>
-      <span class="cover-brand-name">При Ассоциации HoReCa Plus</span>
+      <span class="cover-brand-name">При Ассоциации HoReCa Club</span>
       <div class="cover-brand-dot"></div>
       <span class="cover-brand-name">15+ лет</span>
     </div>
@@ -1149,27 +1152,27 @@
 
       <div class="trainer-card reveal reveal-d1">
         <div class="trainer-photo-wrap">
-          <img src="images/talgat.png" alt="Талгат Качкыналиев" />
+          <img src="images/talgat.png" alt="Жанабиль Давлетбаев" />
         </div>
         <div class="trainer-info">
-          <div class="trainer-num">01 &nbsp;·&nbsp; HR &amp; ToT</div>
-          <div class="trainer-name">Талгат Качкыналиев</div>
-          <div class="trainer-role">HR и Train-the-Trainer</div>
+          <div class="trainer-num">01 &nbsp;·&nbsp; Право</div>
+          <div class="trainer-name">Жанабиль Давлетбаев</div>
+          <div class="trainer-role">Юрист</div>
           <div class="trainer-divider"></div>
-          <div class="trainer-bio">Эксперт по подбору персонала в HoReCa. Автор модели Train-the-Trainer, адаптированной для ресторанного бизнеса Кыргызстана.</div>
+          <div class="trainer-bio">Член правления «Юристы Кыргызстана». Лауреат награды Министерства экономики КР. Специализация — трудовое право и защита бизнеса.</div>
         </div>
       </div>
 
       <div class="trainer-card reveal reveal-d2">
         <div class="trainer-photo-wrap">
-          <img src="images/zhanabil.png" alt="Жанабиль Давлетбаев" />
+          <img src="images/zhanabil.png" alt="Евгений Тян" />
         </div>
         <div class="trainer-info">
-          <div class="trainer-num">02 &nbsp;·&nbsp; Право</div>
-          <div class="trainer-name">Жанабиль Давлетбаев</div>
-          <div class="trainer-role">Юрист</div>
+          <div class="trainer-num">02 &nbsp;·&nbsp; Продажи</div>
+          <div class="trainer-name">Евгений Тян</div>
+          <div class="trainer-role">Сервис и продажи</div>
           <div class="trainer-divider"></div>
-          <div class="trainer-bio">Член правления «Юристы Кыргызстана». Лауреат награды Министерства экономики КР. Специализация — трудовое право и защита бизнеса.</div>
+          <div class="trainer-bio">26 лет в ресторанном бизнесе. Обучил 3 000+ сотрудников HoReCa. Практик upselling и стандартов гостеприимства мирового уровня.</div>
         </div>
       </div>
 
@@ -1182,20 +1185,20 @@
           <div class="trainer-name">Сания Копцева</div>
           <div class="trainer-role">Пищевая безопасность</div>
           <div class="trainer-divider"></div>
-          <div class="trainer-bio">Сертифицированный аудитор CERT International и TÜV Rheinland. Провела аудит 25+ предприятий питания. Эксперт по HACCP и санитарным стандартам.</div>
+          <div class="trainer-bio">Сертифицированный аудитор CERT International и TÜV Rheinland. Провела аудит 25+ предприятий питания.</div>
         </div>
       </div>
 
       <div class="trainer-card reveal reveal-d4">
         <div class="trainer-photo-wrap">
-          <img src="images/evgeniy.png" alt="Евгений Тян" />
+          <img src="images/evgeniy.png" alt="Талгат Качкыналиев" />
         </div>
         <div class="trainer-info">
-          <div class="trainer-num">04 &nbsp;·&nbsp; Продажи</div>
-          <div class="trainer-name">Евгений Тян</div>
-          <div class="trainer-role">Сервис и продажи</div>
+          <div class="trainer-num">04 &nbsp;·&nbsp; HR &amp; ToT</div>
+          <div class="trainer-name">Талгат Качкыналиев</div>
+          <div class="trainer-role">HR и Train-the-Trainer</div>
           <div class="trainer-divider"></div>
-          <div class="trainer-bio">26 лет в ресторанном бизнесе. Обучил 3 000+ сотрудников HoReCa. Практик upselling и стандартов гостеприимства мирового уровня.</div>
+          <div class="trainer-bio">Эксперт по подбору персонала в HoReCa. Автор модели Train-the-Trainer, адаптированной для ресторанного бизнеса Кыргызстана.</div>
         </div>
       </div>
 
