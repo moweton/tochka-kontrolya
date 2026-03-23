@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Программа курса — Точка Контроля</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --red: #E8192C;
+      --red-dark: #b5101f;
+      --bg: #0a0a0a;
+      --card-bg: #111111;
+      --text: #ffffff;
+      --muted: #888888;
+      --border: #1e1e1e;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Radial gradients in corners */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 45% at 0% 0%, rgba(232,25,44,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 100% 0%, rgba(232,25,44,0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 0% 100%, rgba(232,25,44,0.10) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 100% 100%, rgba(232,25,44,0.15) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* HEADER */
+    header {
+      padding: 48px 0 16px;
+      text-align: center;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    header h1 span {
+      color: var(--red);
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 400;
+      max-width: 520px;
+      margin: 0 auto 48px;
+      line-height: 1.6;
+    }
+
+    /* Stats row */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 6px;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    /* DAY CARDS */
+    .days-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding-bottom: 80px;
+    }
+
+    .day-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .day-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .day-card:nth-child(2) { transition-delay: 0.1s; }
+    .day-card:nth-child(3) { transition-delay: 0.2s; }
+
+    .day-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(232,25,44,0.08) 0%, transparent 60%);
+    }
+
+    .day-number {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+      min-width: 56px;
+    }
+
+    .day-info h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .day-info p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    /* SCHEDULE ITEMS */
+    .schedule {
+      padding: 8px 0;
+    }
+
+    .schedule-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+
+    .schedule-item:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-item:hover {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .schedule-item.lunch {
+      background: rgba(255,255,255,0.01);
+    }
+
+    .schedule-item.lunch .item-title {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .item-time {
+      display: flex;
+      align-items: flex-start;
+      padding-top: 2px;
+    }
+
+    .time-badge {
+      display: inline-block;
+      background: rgba(232,25,44,0.15);
+      color: var(--red);
+      border: 1px solid rgba(232,25,44,0.3);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .schedule-item.lunch .time-badge {
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    .item-content {
+      padding-left: 4px;
+    }
+
+    .item-block-tag {
+      display: inline-block;
+      background: rgba(232,25,44,0.1);
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 100px;
+      margin-bottom: 6px;
+    }
+
+    .schedule-item.lunch .item-block-tag {
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 5px;
+    }
+
+    .item-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer span {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .scroll-hint p {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+      margin: 12px auto 0;
+    }
+
+    @media (max-width: 600px) {
+      .schedule-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .item-time {
+        padding-top: 0;
+      }
+
+      .day-header {
+        padding: 20px;
+      }
+
+      .schedule-item {
+        padding: 16px 20px;
+      }
+
+      .stats {
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <div class="badge-top">ИНТЕНСИВ &nbsp;·&nbsp; 3 ДНЯ</div>
+      <h1>Программа <span>курса</span></h1>
+      <p>Полное расписание трёхдневного интенсива для управляющих и администраторов HoReCa</p>
+    </header>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-value">3</div>
+        <div class="stat-label">Дня обучения</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">24</div>
+        <div class="stat-label">Часа практики</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">4</div>
+        <div class="stat-label">Блока тем</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">8</div>
+        <div class="stat-label">Сессий</div>
+      </div>
+    </div>
+
+    <!-- PROGRAM -->
+    <div class="section-title">Расписание</div>
+
+    <div class="days-grid">
+
+      <!-- DAY 1 -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-number">01</div>
+          <div class="day-info">
+            <h2>День первый</h2>
+            <p>HR и ToT — Найм, адаптация, передача навыков</p>
+          </div>
+        </div>
+        <div class="schedule">
+
+          <div class="schedule-item">
+            <div class="item-time">
+              <span class="time-badge">09:00 – 13:00</span>
+            </div>
+            <div class="item-content">
+              <div class="item-block-tag">HR и ToT · Часть 1</div>
+              <div class="item-title">Система против текучести</div>
+              <div class="item-desc">Профилирование сотрудников, методы быстрого найма и адаптации «новичка» за 3 дня</div>
+            </div>
+          </div>
+
+          <div class="schedule-item lunch">
+            <div class="item-time">
+              <span class="time-badge">13:00 – 14:00</span>
+            </div>
+            <div class="item-content">
+              <div class="item-block-tag">Перерыв</div>
+              <div class="item-title">Обед</div>
+              <div class="item-desc">Совместный ланч</div>
+            </div>
+          </div>
+
+          <div class="schedule-item">
+            <div class="item-time">
+              <span class="time-badge">14:00 – 18:00</span>
+            </div>
+            <div class="item-content">
+              <div class="item-block-tag">HR и ToT · Часть 2</div>
+              <div class="item-title">Администратор как Тренер (ToT)</div>
+              <div class="item-desc">Техники передачи навыков линейному персоналу</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-number">02</div>
+          <div class="day-info">
+            <h2>День второй</h2>
+            <p>Управление командой и юридическая защита бизнеса</p>
+          </div>
+        </div>
+        <div class="schedule">
+
+          <div class="schedule-item">
+            <div class="item-time">
+              <span class="time-badge">09:00 – 13:00</span>
+            </div>
+            <div class="item-content">
+              <div class="item-block-tag">HR и ToT · Часть 3</div>
+              <div class="item-title">Управление командой и конфликтами</div>
+              <div class="item-desc">Мотивация без бюджета, работа с «выгоранием»</div>
+            </div>
+          </div>
+
+          <div class="schedule-item lunch">
+            <div class="item-time">
+              <span class="time-badge">13:00 – 14:00</span>
+            </div>
+            <div class="item-content">
+              <div class="item-block-tag">Перерыв</div>
+              <div class="item-title">Обед</div>
+              <div class="item-desc">Совместный ланч</div>
+            </div>
+          </div>
+
+          <div class="schedule-item">
+            <div class="item-time">
+              <span class="time-badge">14:00 – 18:00</span>
+            </div>
+            <div class="item-content">
+              <div class="item-block-tag">Право · Юр. блок</div>
+              <div class="item-title">Бизнес «в белую»</div>
+              <div class="item-desc">Трудовой кодекс КР, защита от юридических рисков</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="day-card">
+        <div class="day-header">
+          <div class="day-number">03</div>
+          <div class="day-info">
+            <h2>День третий</h2>
+            <p>Безопасность, сервис и рост продаж</p>
+          </div>
+        </div>
+        <div class="schedule">
+
+          <div class="schedule-item">
+            <div class="item-time">
+              <span class="time-badge">09:00 – 13:00</span>
+            </div>
+            <div class="item-content">
+              <div class="item-block-tag">Безопасность · HACCP</div>
+              <div class="item-title">Пищевая безопасность</div>
+              <div class="item-desc">Стандарты гигиены, как пройти проверку санстанции без штрафов</div>
+            </div>
+          </div>
+
+          <div class="schedule-item lunch">
+            <div class="item-time">
+              <span class="time-badge">13:00 – 14:00</span>
+            </div>
+            <div class="item-content">
+              <div class="item-block-tag">Перерыв</div>
+              <div class="item-title">Обед</div>
+              <div class="item-desc">Совместный ланч</div>
+            </div>
+          </div>
+
+          <div class="schedule-item">
+            <div class="item-time">
+              <span class="time-badge">14:00 – 18:00</span>
+            </div>
+            <div class="item-content">
+              <div class="item-block-tag">Сервис и Продажи</div>
+              <div class="item-title">Upselling и Cross-selling</div>
+              <div class="item-desc">Психология лояльности, увеличение среднего чека</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p><span>Точка Контроля</span> &nbsp;·&nbsp; Интенсив для HoReCa &nbsp;·&nbsp; 3 дня · 24 часа практики</p>
+  </footer>
+
+  <script>
+    // Intersection Observer for scroll animations
+    const cards = document.querySelectorAll('.day-card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -60px 0px'
+    });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+
+</body>
+</html>

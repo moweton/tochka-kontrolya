@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Точка Контроля — Коммерческое предложение</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #E8192C;
+      --red-dim: rgba(232,25,44,0.15);
+      --red-border: rgba(232,25,44,0.3);
+      --bg: #0a0a0a;
+      --card-bg: #111111;
+      --card-bg2: #141414;
+      --text: #ffffff;
+      --muted: #888888;
+      --muted2: #555555;
+      --border: #1e1e1e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 45% at 0% 0%, rgba(232,25,44,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 100% 0%, rgba(232,25,44,0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 0% 100%, rgba(232,25,44,0.10) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 100% 100%, rgba(232,25,44,0.15) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── SCROLL ANIMATION ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
+    .reveal-d3 { transition-delay: 0.24s; }
+    .reveal-d4 { transition-delay: 0.32s; }
+
+    /* ─── SHARED BADGE ─── */
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+    }
+
+    .badge-outline {
+      display: inline-block;
+      background: var(--red-dim);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .badge-muted {
+      display: inline-block;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    /* ─── TIME BADGE ─── */
+    .time-badge {
+      display: inline-block;
+      background: var(--red-dim);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    /* ─── SECTION SEPARATOR ─── */
+    .section-sep {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ─── SECTION LABEL ─── */
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+
+    .section-heading {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .section-heading span { color: var(--red); }
+
+    /* ══════════════════════════════
+       SECTION 1 — COVER
+    ══════════════════════════════ */
+    .cover {
+      padding: 72px 0 80px;
+      text-align: center;
+    }
+
+    .cover-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .cover-brand-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cover-brand-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--muted2);
+    }
+
+    .cover-headline {
+      font-size: clamp(52px, 10vw, 100px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      line-height: 0.95;
+      margin-bottom: 24px;
+    }
+
+    .cover-headline .red { color: var(--red); }
+
+    .cover-sub {
+      font-size: clamp(15px, 2.5vw, 18px);
+      color: var(--muted);
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 560px;
+      margin: 0 auto 56px;
+    }
+
+    .cover-stats {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card-bg);
+    }
+
+    .cover-stat {
+      flex: 1;
+      min-width: 160px;
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .cover-stat:last-child { border-right: none; }
+
+    .cover-stat-val {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .cover-stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 8px;
+    }
+
+    /* ══════════════════════════════
+       SECTION 2 — PAIN + SOLUTION
+    ══════════════════════════════ */
+    .pain-section {
+      padding: 80px 0;
+    }
+
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 40px;
+      margin-bottom: 40px;
+    }
+
+    .pain-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+
+    .pain-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+      opacity: 0.5;
+    }
+
+    .pain-card:hover { border-color: rgba(232,25,44,0.3); }
+
+    .pain-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .pain-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .pain-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .solution-block {
+      background: linear-gradient(135deg, rgba(232,25,44,0.12) 0%, rgba(232,25,44,0.04) 50%, transparent 100%);
+      border: 1px solid var(--red-border);
+      border-radius: 16px;
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-top: 16px;
+    }
+
+    .solution-mark {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .solution-text h3 {
+      font-size: 20px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .solution-text p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ══════════════════════════════
+       SECTIONS 3 & 4 — PROGRAM
+    ══════════════════════════════ */
+    .program-section {
+      padding: 80px 0;
+    }
+
+    .program-section + .program-section {
+      padding-top: 0;
+    }
+
+    .day-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .day-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 26px 30px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(232,25,44,0.08) 0%, transparent 60%);
+    }
+
+    .day-number {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+      min-width: 60px;
+    }
+
+    .day-info h2 {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .day-info p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* SESSION BLOCK inside day card */
+    .session-block {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .session-block:last-child { border-bottom: none; }
+
+    .session-header {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      padding: 22px 30px;
+      gap: 0;
+      align-items: start;
+    }
+
+    .session-header.lunch {
+      background: rgba(255,255,255,0.01);
+    }
+
+    .session-header.lunch .time-badge {
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    .session-header.lunch .badge-outline {
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    .session-header.lunch .session-title {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .session-time {
+      display: flex;
+      align-items: flex-start;
+      padding-top: 2px;
+    }
+
+    .session-body { padding-left: 4px; }
+
+    .session-tag { margin-bottom: 7px; }
+
+    .session-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .session-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .session-desc.no-mb { margin-bottom: 0; }
+
+    /* bullet list */
+    .session-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .session-list li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      display: flex;
+      gap: 8px;
+    }
+
+    .session-list li::before {
+      content: '—';
+      color: var(--red);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* output pill */
+    .session-output {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 5px 12px;
+      font-size: 11px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .session-output-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════
+       SECTION 5 — TRAINERS
+    ══════════════════════════════ */
+    .trainers-section {
+      padding: 80px 0;
+    }
+
+    .trainers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    /* ─── TRAINER CARD ─── */
+    .trainer-card {
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--red);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trainer-card:hover {
+      border-color: var(--red-border);
+      transform: translateY(-4px);
+    }
+
+    .trainer-photo-wrap {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+      background: #222;
+      flex-shrink: 0;
+    }
+
+    .trainer-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .trainer-card:hover .trainer-photo-wrap img {
+      transform: scale(1.04);
+    }
+
+    /* Gradient fade into card body */
+    .trainer-photo-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent 0%, #1a1a1a 100%);
+      pointer-events: none;
+    }
+
+    .trainer-info {
+      padding: 12px 16px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trainer-num {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted2);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .trainer-name {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .trainer-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .trainer-divider {
+      width: 24px;
+      height: 2px;
+      background: var(--red);
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+
+    .trainer-bio {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    @media (max-width: 860px) {
+      .trainers-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .trainers-grid { grid-template-columns: 1fr; }
+      .trainer-photo-wrap { height: 240px; }
+    }
+
+    /* ══════════════════════════════
+       SECTION 6 — PRICE + CTA
+    ══════════════════════════════ */
+    .price-section {
+      padding: 80px 0 96px;
+    }
+
+    .price-card {
+      background: var(--card-bg);
+      border: 1px solid var(--red-border);
+      border-top: 3px solid var(--red);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .price-main {
+      padding: 40px 40px 36px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(232,25,44,0.07) 0%, transparent 55%);
+    }
+
+    .price-left {}
+
+    .price-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .price-amount {
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .price-amount span { color: var(--red); }
+
+    .price-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .price-includes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 220px;
+    }
+
+    .include-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .include-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .price-discounts {
+      padding: 28px 40px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .discount-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,25,44,0.08);
+      border: 1px solid var(--red-border);
+      border-radius: 100px;
+      padding: 8px 16px;
+    }
+
+    .discount-pill-pct {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--red);
+    }
+
+    .discount-pill-text {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Results grid */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+    }
+
+    .result-item {
+      padding: 24px 20px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .result-item:last-child { border-right: none; }
+
+    .result-icon {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .result-text {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    /* CTA */
+    .cta-block {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-block::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(232,25,44,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .cta-heading {
+      font-size: clamp(26px, 4vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .cta-heading span { color: var(--red); }
+
+    .cta-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 100px;
+      transition: background 0.2s, transform 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-btn:hover {
+      background: #c8111f;
+      transform: translateY(-2px);
+    }
+
+    .cta-phone {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer a {
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 680px) {
+      .pain-grid { grid-template-columns: 1fr; }
+
+      .session-header { grid-template-columns: 1fr; gap: 10px; }
+      .session-time { padding-top: 0; }
+      .day-header, .session-header { padding: 18px 20px; }
+
+      .solution-block { flex-direction: column; gap: 16px; padding: 28px 24px; }
+
+      .price-main { flex-direction: column; }
+      .results-grid { grid-template-columns: 1fr 1fr; }
+      .result-item { border-bottom: 1px solid var(--border); border-right: none; }
+      .result-item:nth-child(odd) { border-right: 1px solid var(--border); }
+
+      .cover-stats { flex-direction: column; }
+      .cover-stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .cover-stat:last-child { border-bottom: none; }
+
+      .price-discounts { padding: 20px; }
+      .price-main { padding: 28px 20px; }
+      .cta-block { padding: 36px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     SECTION 1 — COVER
+══════════════════════════════ -->
+<div class="container">
+  <section class="cover">
+    <div class="cover-brand reveal">
+      <div class="badge">Академия HoReCa</div>
+      <div class="cover-brand-dot"></div>
+      <span class="cover-brand-name">При Ассоциации HoReCa Plus</span>
+      <div class="cover-brand-dot"></div>
+      <span class="cover-brand-name">15+ лет</span>
+    </div>
+
+    <h1 class="cover-headline reveal reveal-d1">
+      Точка<br><span class="red">контроля</span>
+    </h1>
+
+    <p class="cover-sub reveal reveal-d2">
+      3-дневный практический интенсив для администраторов и управляющих HoReCa — инструменты, которые работают с первого дня
+    </p>
+
+    <div class="cover-stats reveal reveal-d3">
+      <div class="cover-stat">
+        <div class="cover-stat-val">3</div>
+        <div class="cover-stat-label">Дня обучения</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-val">4</div>
+        <div class="cover-stat-label">Модуля</div>
+      </div>
+      <div class="cover-stat">
+        <div class="cover-stat-val">4</div>
+        <div class="cover-stat-label">Эксперта</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<hr class="section-sep" />
+
+<!-- ══════════════════════════════
+     SECTION 2 — PAIN + SOLUTION
+══════════════════════════════ -->
+<div class="container">
+  <section class="pain-section">
+    <div class="reveal">
+      <p class="section-eyebrow">Проблемы индустрии</p>
+      <h2 class="section-heading">Знакомая <span>ситуация?</span></h2>
+    </div>
+
+    <div class="pain-grid">
+      <div class="pain-card reveal reveal-d1">
+        <span class="pain-icon">🔄</span>
+        <div class="pain-title">Текучка поглощает бюджет</div>
+        <div class="pain-desc">Новый официант уходит через 2 недели, вы снова тратите время и деньги на найм. Цикл повторяется.</div>
+      </div>
+      <div class="pain-card reveal reveal-d2">
+        <span class="pain-icon">⚠️</span>
+        <div class="pain-title">Проверка — как лотерея</div>
+        <div class="pain-desc">Санэпидстанция, трудовая, налоговая — каждый визит может обернуться штрафом, который ударит по прибыли.</div>
+      </div>
+      <div class="pain-card reveal reveal-d3">
+        <span class="pain-icon">📉</span>
+        <div class="pain-title">Сервис «на глаз»</div>
+        <div class="pain-desc">Нет системы контроля, нет стандартов, нет инструментов для роста среднего чека — всё держится на интуиции.</div>
+      </div>
+      <div class="pain-card reveal reveal-d4">
+        <span class="pain-icon">😔</span>
+        <div class="pain-title">Команда без мотивации</div>
+        <div class="pain-desc">Выгорание, конфликты, управление на ручном приводе. Вы тратите силы на тушение пожаров, а не на развитие.</div>
+      </div>
+    </div>
+
+    <div class="solution-block reveal">
+      <div class="solution-mark">→</div>
+      <div class="solution-text">
+        <h3>«Точка контроля» — это решение</h3>
+        <p>За 3 дня администратор получает готовую систему управления рестораном: алгоритмы найма, юридическую защиту, стандарты безопасности и инструменты роста продаж — без теории ради теории.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<hr class="section-sep" />
+
+<!-- ══════════════════════════════
+     SECTION 3 — PROGRAM DAY 1
+══════════════════════════════ -->
+<div class="container">
+  <section class="program-section">
+    <div class="reveal">
+      <p class="section-eyebrow">Программа интенсива</p>
+      <h2 class="section-heading" style="margin-bottom: 40px;">Расписание <span>занятий</span></h2>
+    </div>
+
+    <!-- DAY 1 CARD -->
+    <div class="day-card reveal">
+      <div class="day-header">
+        <div class="day-number">01</div>
+        <div class="day-info">
+          <h2>День первый — Люди и система</h2>
+          <p>Как нанимать, адаптировать и обучать без потерь</p>
+        </div>
+      </div>
+
+      <!-- Session 09-13 -->
+      <div class="session-block">
+        <div class="session-header">
+          <div class="session-time"><span class="time-badge">09:00 – 13:00</span></div>
+          <div class="session-body">
+            <div class="session-tag"><span class="badge-outline">HR и ToT · Часть 1</span></div>
+            <div class="session-title">Система против текучести</div>
+            <ul class="session-list">
+              <li>Профилирование: как за 15 минут понять, подходит ли кандидат</li>
+              <li>Быстрый найм без HR-отдела — алгоритм для администратора</li>
+              <li>Адаптация «новичка» за 3 дня: чек-лист вхождения в должность</li>
+            </ul>
+            <span class="session-output"><span class="session-output-dot"></span>На выходе: готовый алгоритм найма и адаптационный чек-лист</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lunch -->
+      <div class="session-block">
+        <div class="session-header lunch">
+          <div class="session-time"><span class="time-badge">13:00 – 14:00</span></div>
+          <div class="session-body">
+            <div class="session-tag"><span class="badge-muted">Перерыв</span></div>
+            <div class="session-title">Совместный ланч</div>
+            <div class="session-desc no-mb">Нетворкинг с коллегами из индустрии</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Session 14-18 -->
+      <div class="session-block">
+        <div class="session-header">
+          <div class="session-time"><span class="time-badge">14:00 – 18:00</span></div>
+          <div class="session-body">
+            <div class="session-tag"><span class="badge-outline">HR и ToT · Часть 2</span></div>
+            <div class="session-title">Администратор как Тренер (ToT)</div>
+            <ul class="session-list">
+              <li>Техники передачи навыков линейному персоналу</li>
+              <li>Как обучать официантов «на лету» без отрыва от зала</li>
+              <li>Модель Train-the-Trainer: превращаем администратора в наставника</li>
+            </ul>
+            <span class="session-output"><span class="session-output-dot"></span>На выходе: навык обучения команды без внешних тренеров</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /day-card 1 -->
+
+    <!-- DAY 2 CARD -->
+    <div class="day-card reveal">
+      <div class="day-header">
+        <div class="day-number">02</div>
+        <div class="day-info">
+          <h2>День второй — Команда и закон</h2>
+          <p>От конфликтов до юридической защиты бизнеса</p>
+        </div>
+      </div>
+
+      <!-- Session 09-13 -->
+      <div class="session-block">
+        <div class="session-header">
+          <div class="session-time"><span class="time-badge">09:00 – 13:00</span></div>
+          <div class="session-body">
+            <div class="session-tag"><span class="badge-outline">HR и ToT · Часть 3</span></div>
+            <div class="session-title">Управление командой и конфликтами</div>
+            <ul class="session-list">
+              <li>Мотивация без бюджета: что работает лучше денег</li>
+              <li>Работа с выгоранием — как удержать ключевых сотрудников</li>
+              <li>Решение внутренних споров: алгоритм для администратора</li>
+            </ul>
+            <span class="session-output"><span class="session-output-dot"></span>На выходе: инструменты мотивации и алгоритм разрешения конфликтов</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lunch -->
+      <div class="session-block">
+        <div class="session-header lunch">
+          <div class="session-time"><span class="time-badge">13:00 – 14:00</span></div>
+          <div class="session-body">
+            <div class="session-tag"><span class="badge-muted">Перерыв</span></div>
+            <div class="session-title">Совместный ланч</div>
+            <div class="session-desc no-mb">Нетворкинг с коллегами из индустрии</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Session 14-18 -->
+      <div class="session-block">
+        <div class="session-header">
+          <div class="session-time"><span class="time-badge">14:00 – 18:00</span></div>
+          <div class="session-body">
+            <div class="session-tag"><span class="badge-outline">Право · Юр. блок</span></div>
+            <div class="session-title">Бизнес «в белую» — защита без рисков</div>
+            <ul class="session-list">
+              <li>Трудовой кодекс КР: что обязан знать каждый управляющий</li>
+              <li>Диалог с госорганами: как проходить проверки без стресса</li>
+              <li>Защита от юридических рисков: типичные ошибки заведений</li>
+            </ul>
+            <span class="session-output"><span class="session-output-dot"></span>На выходе: чек-лист документов и сценарии поведения при проверках</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /day-card 2 -->
+
+    <!-- DAY 3 CARD -->
+    <div class="day-card reveal">
+      <div class="day-header">
+        <div class="day-number">03</div>
+        <div class="day-info">
+          <h2>День третий — Безопасность и прибыль</h2>
+          <p>Пищевая безопасность, сервис и рост среднего чека</p>
+        </div>
+      </div>
+
+      <!-- Session 09-13 -->
+      <div class="session-block">
+        <div class="session-header">
+          <div class="session-time"><span class="time-badge">09:00 – 13:00</span></div>
+          <div class="session-body">
+            <div class="session-tag"><span class="badge-outline">Пищевая безопасность · HACCP</span></div>
+            <div class="session-title">Как пройти проверку санстанции без штрафов</div>
+            <ul class="session-list">
+              <li>Внедрение стандартов гигиены и чек-листов пищевой безопасности</li>
+              <li>Пошаговая подготовка к проверке санэпидстанции</li>
+              <li>Типичные нарушения, за которые штрафуют — и как их избежать</li>
+            </ul>
+            <span class="session-output"><span class="session-output-dot"></span>На выходе: чек-листы пищевой безопасности и план подготовки к проверке</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lunch -->
+      <div class="session-block">
+        <div class="session-header lunch">
+          <div class="session-time"><span class="time-badge">13:00 – 14:00</span></div>
+          <div class="session-body">
+            <div class="session-tag"><span class="badge-muted">Перерыв</span></div>
+            <div class="session-title">Совместный ланч</div>
+            <div class="session-desc no-mb">Нетворкинг с коллегами из индустрии</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Session 14-18 -->
+      <div class="session-block">
+        <div class="session-header">
+          <div class="session-time"><span class="time-badge">14:00 – 18:00</span></div>
+          <div class="session-body">
+            <div class="session-tag"><span class="badge-outline">Сервис и Продажи</span></div>
+            <div class="session-title">Психология лояльности и рост среднего чека</div>
+            <ul class="session-list">
+              <li>Техники Upselling и Cross-selling для официантов</li>
+              <li>Как администратору влиять на средний чек через сервис</li>
+              <li>От первого контакта до повторного визита: система лояльности</li>
+            </ul>
+            <span class="session-output"><span class="session-output-dot"></span>На выходе: скрипты продаж и стандарты обслуживания гостей</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /day-card 3 -->
+
+  </section>
+</div>
+
+<hr class="section-sep" />
+
+<!-- ══════════════════════════════
+     SECTION 5 — TRAINERS
+══════════════════════════════ -->
+<div class="container">
+  <section class="trainers-section">
+    <div class="reveal">
+      <p class="section-eyebrow">Эксперты курса</p>
+      <h2 class="section-heading" style="margin-bottom: 40px;">Ваши <span>тренеры</span></h2>
+    </div>
+
+    <div class="trainers-grid">
+
+      <div class="trainer-card reveal reveal-d1">
+        <div class="trainer-photo-wrap">
+          <img src="images/talgat.png" alt="Талгат Качкыналиев" />
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-num">01 &nbsp;·&nbsp; HR &amp; ToT</div>
+          <div class="trainer-name">Талгат Качкыналиев</div>
+          <div class="trainer-role">HR и Train-the-Trainer</div>
+          <div class="trainer-divider"></div>
+          <div class="trainer-bio">Эксперт по подбору персонала в HoReCa. Автор модели Train-the-Trainer, адаптированной для ресторанного бизнеса Кыргызстана.</div>
+        </div>
+      </div>
+
+      <div class="trainer-card reveal reveal-d2">
+        <div class="trainer-photo-wrap">
+          <img src="images/zhanabil.png" alt="Жанабиль Давлетбаев" />
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-num">02 &nbsp;·&nbsp; Право</div>
+          <div class="trainer-name">Жанабиль Давлетбаев</div>
+          <div class="trainer-role">Юрист</div>
+          <div class="trainer-divider"></div>
+          <div class="trainer-bio">Член правления «Юристы Кыргызстана». Лауреат награды Министерства экономики КР. Специализация — трудовое право и защита бизнеса.</div>
+        </div>
+      </div>
+
+      <div class="trainer-card reveal reveal-d3">
+        <div class="trainer-photo-wrap">
+          <img src="images/saniya.png" alt="Сания Копцева" />
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-num">03 &nbsp;·&nbsp; Безопасность</div>
+          <div class="trainer-name">Сания Копцева</div>
+          <div class="trainer-role">Пищевая безопасность</div>
+          <div class="trainer-divider"></div>
+          <div class="trainer-bio">Сертифицированный аудитор CERT International и TÜV Rheinland. Провела аудит 25+ предприятий питания. Эксперт по HACCP и санитарным стандартам.</div>
+        </div>
+      </div>
+
+      <div class="trainer-card reveal reveal-d4">
+        <div class="trainer-photo-wrap">
+          <img src="images/evgeniy.png" alt="Евгений Тян" />
+        </div>
+        <div class="trainer-info">
+          <div class="trainer-num">04 &nbsp;·&nbsp; Продажи</div>
+          <div class="trainer-name">Евгений Тян</div>
+          <div class="trainer-role">Сервис и продажи</div>
+          <div class="trainer-divider"></div>
+          <div class="trainer-bio">26 лет в ресторанном бизнесе. Обучил 3 000+ сотрудников HoReCa. Практик upselling и стандартов гостеприимства мирового уровня.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<hr class="section-sep" />
+
+<!-- ══════════════════════════════
+     SECTION 6 — PRICE + CTA
+══════════════════════════════ -->
+<div class="container">
+  <section class="price-section">
+    <div class="reveal">
+      <p class="section-eyebrow">Стоимость участия</p>
+      <h2 class="section-heading" style="margin-bottom: 40px;">Инвестиция в <span>результат</span></h2>
+    </div>
+
+    <!-- Price card -->
+    <div class="price-card reveal">
+
+      <div class="price-main">
+        <div class="price-left">
+          <div class="price-label">Стоимость за одного участника · 3 полных дня</div>
+          <div class="price-amount"><span>27 500</span> сом</div>
+          <div class="price-note">Все включено — обучение, материалы, питание, сертификат</div>
+        </div>
+        <div class="price-includes">
+          <div class="include-item"><span class="include-dot"></span>Обучение у 4 экспертов</div>
+          <div class="include-item"><span class="include-dot"></span>Раздаточные материалы</div>
+          <div class="include-item"><span class="include-dot"></span>Готовые чек-листы</div>
+          <div class="include-item"><span class="include-dot"></span>Совместные ланчи (3 дня)</div>
+          <div class="include-item"><span class="include-dot"></span>Именной сертификат</div>
+        </div>
+      </div>
+
+      <div class="price-discounts">
+        <div class="discount-pill">
+          <span class="discount-pill-pct">-10%</span>
+          <span class="discount-pill-text">от 2 участников</span>
+        </div>
+        <div class="discount-pill">
+          <span class="discount-pill-pct">50/50</span>
+          <span class="discount-pill-text">с сотрудником</span>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-item">
+          <div class="result-icon">🛠️</div>
+          <div class="result-text">Практические инструменты</div>
+        </div>
+        <div class="result-item">
+          <div class="result-icon">✅</div>
+          <div class="result-text">Готовность к проверкам</div>
+        </div>
+        <div class="result-item">
+          <div class="result-icon">👥</div>
+          <div class="result-text">Навык обучать команду</div>
+        </div>
+        <div class="result-item">
+          <div class="result-icon">🤝</div>
+          <div class="result-text">Нетворкинг в индустрии</div>
+        </div>
+        <div class="result-item">
+          <div class="result-icon">🎓</div>
+          <div class="result-text">Именной сертификат</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-block reveal">
+      <div class="cta-label">Запись на интенсив</div>
+      <h3 class="cta-heading">Готовы <span>записаться?</span></h3>
+      <p class="cta-sub">Напишите нам в WhatsApp — ответим в течение нескольких минут,<br>расскажем о ближайших датах и оформим участие.</p>
+      <a href="https://wa.me/996509660505" class="cta-btn">
+        Написать в WhatsApp
+      </a>
+      <div class="cta-phone">Или позвоните: <a href="https://wa.me/996509660505" style="color: var(--red); text-decoration: none; font-weight: 700;">+996 509 660 505</a></div>
+    </div>
+
+  </section>
+</div>
+
+<footer>
+  <p>
+    <a href="#">Академия HoReCa</a> &nbsp;·&nbsp; horecaplus.kg &nbsp;·&nbsp; Бишкек, Кыргызстан
+  </p>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

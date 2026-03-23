@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Точка Контроля — Интенсив для управляющих ресторанов</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                300: '#fcd68a',
+                400: '#f5c842',
+                500: '#d4a017',
+                600: '#b8860b',
+              },
+              copper: {
+                400: '#d4845a',
+                500: '#b5612a',
+                600: '#a0522d',
+              },
+              burgundy: {
+                400: '#9b3a4a',
+                500: '#7b1d2e',
+                600: '#5c1020',
+                700: '#3d0a15',
+              },
+              dark: {
+                900: '#0d0a08',
+                800: '#161008',
+                700: '#1e1510',
+                600: '#2a1e14',
+                500: '#3a2a1c',
+              }
+            },
+            fontFamily: {
+              serif: ['Georgia', 'Times New Roman', 'serif'],
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+            animation: {
+              'fade-up': 'fadeUp 0.7s ease forwards',
+              'fade-in': 'fadeIn 0.6s ease forwards',
+              'shimmer': 'shimmer 3s linear infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              fadeUp: {
+                '0%': { opacity: '0', transform: 'translateY(30px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '-200% center' },
+                '100%': { backgroundPosition: '200% center' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap');
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        background-color: #0d0a08;
+        color: #e8d5b7;
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+      }
+
+      .font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+
+      /* Gradient text */
+      .gradient-gold {
+        background: linear-gradient(135deg, #fcd68a 0%, #d4a017 40%, #d4845a 70%, #9b3a4a 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .gradient-shimmer {
+        background: linear-gradient(90deg, #d4a017 0%, #fcd68a 25%, #d4845a 50%, #fcd68a 75%, #d4a017 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: shimmer 4s linear infinite;
+      }
+
+      /* Divider */
+      .ornament-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: center;
+        margin: 0 auto;
+      }
+      .ornament-divider::before,
+      .ornament-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #d4a017 50%, transparent);
+        max-width: 120px;
+      }
+
+      /* Cards */
+      .card-dark {
+        background: linear-gradient(145deg, #1e1510, #161008);
+        border: 1px solid rgba(212, 160, 23, 0.15);
+        border-radius: 16px;
+        transition: all 0.4s ease;
+      }
+      .card-dark:hover {
+        border-color: rgba(212, 160, 23, 0.45);
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(212, 160, 23, 0.08);
+      }
+
+      /* Buttons */
+      .btn-gold {
+        background: linear-gradient(135deg, #d4a017, #b8860b);
+        color: #0d0a08;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        border-radius: 8px;
+        padding: 16px 40px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        text-transform: uppercase;
+      }
+      .btn-gold::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s ease;
+      }
+      .btn-gold:hover::before { left: 100%; }
+      .btn-gold:hover {
+        box-shadow: 0 8px 30px rgba(212, 160, 23, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .btn-outline-gold {
+        background: transparent;
+        color: #d4a017;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        border-radius: 8px;
+        padding: 14px 36px;
+        font-size: 15px;
+        cursor: pointer;
+        border: 1.5px solid #d4a017;
+        transition: all 0.3s ease;
+      }
+      .btn-outline-gold:hover {
+        background: rgba(212, 160, 23, 0.1);
+        box-shadow: 0 0 20px rgba(212, 160, 23, 0.2);
+      }
+
+      /* Section */
+      .section-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: #d4a017;
+      }
+
+      /* Noise texture overlay */
+      .noise-bg::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Scroll animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-delay-1 { transition-delay: 0.1s; }
+      .reveal-delay-2 { transition-delay: 0.2s; }
+      .reveal-delay-3 { transition-delay: 0.3s; }
+      .reveal-delay-4 { transition-delay: 0.4s; }
+
+      /* Program day tabs */
+      .day-tab {
+        background: transparent;
+        border: 1px solid rgba(212, 160, 23, 0.2);
+        color: #a08060;
+        padding: 10px 28px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        transition: all 0.3s ease;
+      }
+      .day-tab.active {
+        background: linear-gradient(135deg, #d4a017, #b8860b);
+        color: #0d0a08;
+        border-color: transparent;
+      }
+      .day-tab:not(.active):hover {
+        border-color: rgba(212, 160, 23, 0.5);
+        color: #d4a017;
+      }
+
+      .day-content { display: none; }
+      .day-content.active { display: block; }
+
+      /* Timeline */
+      .timeline-item {
+        position: relative;
+        padding-left: 32px;
+        padding-bottom: 28px;
+      }
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: 8px;
+        top: 8px;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(180deg, #d4a017, transparent);
+      }
+      .timeline-item:last-child::before { display: none; }
+      .timeline-dot {
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #d4a017, #b8860b);
+        border: 2px solid #0d0a08;
+        box-shadow: 0 0 10px rgba(212, 160, 23, 0.4);
+      }
+
+      /* Result card */
+      .result-card {
+        background: linear-gradient(145deg, #1e1510, #161008);
+        border: 1px solid rgba(212, 160, 23, 0.12);
+        border-radius: 16px;
+        padding: 32px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s ease;
+      }
+      .result-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #d4a017, transparent);
+      }
+      .result-card:hover {
+        border-color: rgba(212, 160, 23, 0.35);
+        transform: translateY(-4px);
+        box-shadow: 0 16px 40px rgba(212, 160, 23, 0.07);
+      }
+
+      /* Price card */
+      .price-card {
+        background: linear-gradient(145deg, #1e1510 0%, #161008 100%);
+        border: 1px solid rgba(212, 160, 23, 0.25);
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .price-card::after {
+        content: '';
+        position: absolute;
+        top: -50%; left: -50%;
+        width: 200%; height: 200%;
+        background: radial-gradient(ellipse at center, rgba(212, 160, 23, 0.04) 0%, transparent 60%);
+        pointer-events: none;
+      }
+
+      /* Nav */
+      nav {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 100;
+        padding: 18px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(13, 10, 8, 0.85);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(212, 160, 23, 0.08);
+        transition: background 0.3s ease;
+      }
+
+      /* Hero */
+      .hero-bg {
+        background:
+          radial-gradient(ellipse 80% 60% at 50% 0%, rgba(155, 58, 74, 0.12) 0%, transparent 60%),
+          radial-gradient(ellipse 60% 40% at 80% 80%, rgba(212, 160, 23, 0.06) 0%, transparent 50%),
+          radial-gradient(ellipse 40% 60% at 20% 50%, rgba(180, 97, 42, 0.05) 0%, transparent 50%),
+          #0d0a08;
+      }
+
+      /* Separator dot */
+      .sep-dot { color: #d4a017; margin: 0 8px; }
+
+      /* Scroll indicator */
+      @keyframes scrollBounce {
+        0%, 100% { transform: translateY(0); opacity: 1; }
+        50% { transform: translateY(6px); opacity: 0.5; }
+      }
+      .scroll-indicator { animation: scrollBounce 2s ease-in-out infinite; }
+
+      /* Floating particles */
+      .particle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(212, 160, 23, 0.15);
+        animation: float var(--duration, 6s) ease-in-out infinite;
+        animation-delay: var(--delay, 0s);
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- NAV -->
+    <nav>
+      <div class="font-playfair font-bold text-lg gradient-gold">Точка Контроля</div>
+      <div class="hidden md:flex items-center gap-8 text-sm text-stone-400">
+        <a href="#audience" class="hover:text-gold-400 transition-colors">Для кого</a>
+        <a href="#program" class="hover:text-gold-400 transition-colors">Программа</a>
+        <a href="#results" class="hover:text-gold-400 transition-colors">Результаты</a>
+        <a href="#price" class="hover:text-gold-400 transition-colors">Стоимость</a>
+      </div>
+      <button class="btn-gold py-2 px-5 text-sm" onclick="scrollToSection('price')">Записаться</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-bg relative min-h-screen flex flex-col items-center justify-center px-6 pt-24 pb-16 overflow-hidden">
+
+      <!-- Particles -->
+      <div class="particle w-1 h-1" style="top:20%;left:15%;--duration:7s;--delay:0s;"></div>
+      <div class="particle w-2 h-2" style="top:60%;left:85%;--duration:8s;--delay:1s;opacity:0.4;"></div>
+      <div class="particle w-1 h-1" style="top:80%;left:25%;--duration:6s;--delay:2s;"></div>
+      <div class="particle w-1 h-1" style="top:35%;left:75%;--duration:9s;--delay:0.5s;"></div>
+      <div class="particle w-3 h-3" style="top:50%;left:5%;--duration:10s;--delay:1.5s;opacity:0.2;"></div>
+
+      <!-- Label -->
+      <div class="reveal flex flex-col items-center gap-6 text-center max-w-4xl mx-auto z-10">
+
+        <span class="section-label inline-flex items-center gap-3 px-5 py-2 rounded-full border border-gold-600/30 bg-dark-700/50">
+          <span class="w-1 h-1 rounded-full bg-gold-500 inline-block"></span>
+          HoReCa Академия Кыргызстана
+          <span class="w-1 h-1 rounded-full bg-gold-500 inline-block"></span>
+        </span>
+
+        <!-- Main title -->
+        <h1 class="font-playfair font-bold leading-none" style="font-size: clamp(60px, 12vw, 120px);">
+          <span class="gradient-shimmer">Точка</span><br>
+          <span class="gradient-shimmer">Контроля</span>
+        </h1>
+
+        <!-- Ornament -->
+        <div class="ornament-divider w-full max-w-xs">
+          <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+            <path d="M12 1L14 6L12 11L10 6Z" fill="#d4a017" opacity="0.8"/>
+            <path d="M1 6H9M15 6H23" stroke="#d4a017" stroke-width="0.75" opacity="0.6"/>
+          </svg>
+        </div>
+
+        <h2 class="text-2xl md:text-3xl font-light text-stone-300 font-playfair italic">
+          2-дневный интенсив для управляющих ресторанов
+        </h2>
+
+        <p class="text-base md:text-lg text-stone-500 max-w-xl leading-relaxed">
+          Системный подход к управлению, контролю качества и росту прибыли в индустрии гостеприимства
+        </p>
+
+        <!-- Meta -->
+        <div class="flex flex-wrap items-center justify-center gap-1 text-sm text-stone-500">
+          <span>Бишкек</span>
+          <span class="sep-dot">·</span>
+          <span>Апрель 2025</span>
+          <span class="sep-dot">·</span>
+          <span>2 дня · 16 часов</span>
+          <span class="sep-dot">·</span>
+          <span class="text-gold-500">Ограниченно мест</span>
+        </div>
+
+        <!-- CTA -->
+        <div class="flex flex-col sm:flex-row gap-4 mt-4">
+          <button class="btn-gold" onclick="scrollToSection('price')">Записаться на интенсив</button>
+          <button class="btn-outline-gold" onclick="scrollToSection('program')">Смотреть программу</button>
+        </div>
+
+        <!-- Scroll hint -->
+        <div class="scroll-indicator mt-12 flex flex-col items-center gap-2 text-stone-600 text-xs">
+          <span>Листайте вниз</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 4v12M5 11l5 5 5-5" stroke="#d4a017" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR WHOM -->
+    <section id="audience" class="py-24 px-6 relative" style="background: linear-gradient(180deg, #0d0a08 0%, #0f0b09 100%);">
+      <div class="max-w-6xl mx-auto">
+
+        <div class="text-center mb-16 reveal">
+          <span class="section-label">Участники</span>
+          <h2 class="font-playfair font-bold text-4xl md:text-5xl mt-3 mb-5 gradient-gold">Для кого этот интенсив</h2>
+          <p class="text-stone-500 max-w-xl mx-auto">Программа создана специально для профессионалов, которые управляют ресторанным бизнесом и хотят вывести его на новый уровень</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Card 1 -->
+          <div class="card-dark p-8 reveal reveal-delay-1">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(212,160,23,0.15), rgba(180,97,42,0.1)); border: 1px solid rgba(212,160,23,0.2);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.5">
+                <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                <path d="M12 7V5a2 2 0 0 0-2-2H8"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+            </div>
+            <div class="section-label mb-2">01</div>
+            <h3 class="font-playfair font-bold text-2xl text-stone-100 mb-3">Управляющие</h3>
+            <p class="text-stone-500 leading-relaxed text-sm">Руководители ресторанов и кафе с опытом от 1 года, которые хотят систематизировать работу команды, улучшить операционные процессы и повысить показатели заведения</p>
+            <ul class="mt-5 space-y-2">
+              <li class="flex items-start gap-2 text-sm text-stone-400">
+                <span class="text-gold-500 mt-0.5 shrink-0">—</span>
+                Операционное управление
+              </li>
+              <li class="flex items-start gap-2 text-sm text-stone-400">
+                <span class="text-gold-500 mt-0.5 shrink-0">—</span>
+                Контроль качества сервиса
+              </li>
+              <li class="flex items-start gap-2 text-sm text-stone-400">
+                <span class="text-gold-500 mt-0.5 shrink-0">—</span>
+                Управление персоналом
+              </li>
+            </ul>
+          </div>
+
+          <!-- Card 2 (featured) -->
+          <div class="reveal reveal-delay-2" style="background: linear-gradient(145deg, #221810, #1a1108); border: 1px solid rgba(212,160,23,0.3); border-radius: 16px; padding: 32px; position: relative; overflow: hidden; transition: all 0.4s ease;" onmouseenter="this.style.transform='translateY(-4px)'" onmouseleave="this.style.transform='translateY(0)'">
+            <div style="position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle,rgba(212,160,23,0.1),transparent);border-radius:50%;"></div>
+            <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#d4a017,transparent);"></div>
+            <span style="position:absolute;top:16px;right:16px;font-size:10px;font-weight:700;letter-spacing:0.15em;color:#0d0a08;background:linear-gradient(135deg,#d4a017,#b8860b);padding:4px 10px;border-radius:20px;text-transform:uppercase;">Популярно</span>
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(212,160,23,0.2), rgba(180,97,42,0.15)); border: 1px solid rgba(212,160,23,0.35);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.5">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <div class="section-label mb-2">02</div>
+            <h3 class="font-playfair font-bold text-2xl text-stone-100 mb-3">Владельцы</h3>
+            <p class="text-stone-500 leading-relaxed text-sm">Собственники ресторанного бизнеса, которые хотят разобраться в управленческих инструментах, выстроить систему контроля и снизить зависимость от себя лично</p>
+            <ul class="mt-5 space-y-2">
+              <li class="flex items-start gap-2 text-sm text-stone-400">
+                <span class="text-gold-500 mt-0.5 shrink-0">—</span>
+                Финансовый контроль
+              </li>
+              <li class="flex items-start gap-2 text-sm text-stone-400">
+                <span class="text-gold-500 mt-0.5 shrink-0">—</span>
+                Построение систем
+              </li>
+              <li class="flex items-start gap-2 text-sm text-stone-400">
+                <span class="text-gold-500 mt-0.5 shrink-0">—</span>
+                Масштабирование
+              </li>
+            </ul>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card-dark p-8 reveal reveal-delay-3">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(180,97,42,0.15), rgba(155,58,74,0.1)); border: 1px solid rgba(180,97,42,0.25);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d4845a" stroke-width="1.5">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div class="section-label mb-2" style="color: #d4845a;">03</div>
+            <h3 class="font-playfair font-bold text-2xl text-stone-100 mb-3">Ст. администраторы</h3>
+            <p class="text-stone-500 leading-relaxed text-sm">Старшие администраторы и менеджеры смен, готовые перейти на уровень управляющего или уже выполняющие его функции без должного инструментария</p>
+            <ul class="mt-5 space-y-2">
+              <li class="flex items-start gap-2 text-sm text-stone-400">
+                <span style="color:#d4845a;" class="mt-0.5 shrink-0">—</span>
+                Лидерские навыки
+              </li>
+              <li class="flex items-start gap-2 text-sm text-stone-400">
+                <span style="color:#d4845a;" class="mt-0.5 shrink-0">—</span>
+                Управление сменой
+              </li>
+              <li class="flex items-start gap-2 text-sm text-stone-400">
+                <span style="color:#d4845a;" class="mt-0.5 shrink-0">—</span>
+                Работа с конфликтами
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM -->
+    <section id="program" class="py-24 px-6 relative" style="background: linear-gradient(180deg, #0f0b09 0%, #0d0a08 100%);">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 50%, rgba(155,58,74,0.04), transparent);pointer-events:none;"></div>
+      <div class="max-w-5xl mx-auto relative z-10">
+
+        <div class="text-center mb-16 reveal">
+          <span class="section-label">Содержание</span>
+          <h2 class="font-playfair font-bold text-4xl md:text-5xl mt-3 mb-5 gradient-gold">Программа интенсива</h2>
+          <p class="text-stone-500 max-w-xl mx-auto">16 часов практики, инструментов и разборов реальных кейсов из ресторанного бизнеса Кыргызстана</p>
+        </div>
+
+        <!-- Day tabs -->
+        <div class="flex gap-3 justify-center mb-10 reveal">
+          <button class="day-tab active" onclick="switchDay(1)">День 1 — Система</button>
+          <button class="day-tab" onclick="switchDay(2)">День 2 — Контроль</button>
+        </div>
+
+        <!-- Day 1 -->
+        <div id="day1" class="day-content active reveal">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div class="card-dark p-7">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="section-label mb-2">Блок 1 · 09:00–11:00</div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Анатомия ресторана</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Разбираем структуру заведения как системы. Роли, зоны ответственности, точки потери прибыли. Аудит текущего состояния.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="section-label mb-2">Блок 2 · 11:30–13:30</div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Стандарты и чек-листы</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Создаём рабочие стандарты открытия и закрытия. Разрабатываем чек-листы под ваш формат. Практический воркшоп.</p>
+              </div>
+            </div>
+
+            <div class="card-dark p-7">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="section-label mb-2">Блок 3 · 14:30–16:30</div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Управление командой</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Типы сотрудников и подходы к каждому. Система мотивации без постоянных доплат. Разбор конфликтных ситуаций.</p>
+              </div>
+              <div class="timeline-item" style="padding-bottom:0;">
+                <div class="timeline-dot"></div>
+                <div class="section-label mb-2">Блок 4 · 17:00–19:00</div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Цифры вашего бизнеса</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Ключевые метрики ресторана: средний чек, оборот стола, food cost. Разбор финансовых отчётов на реальных примерах.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div id="day2" class="day-content reveal">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div class="card-dark p-7">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="section-label mb-2">Блок 1 · 09:00–11:00</div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Гостевой опыт</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Путь гостя от входа до отзыва. Точки контакта и управление впечатлением. Работа с жалобами и конфликтами в зале.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="section-label mb-2">Блок 2 · 11:30–13:30</div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Контроль качества</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Система внутренних проверок. Тайный гость своими руками. Работа с отзывами и репутацией заведения.</p>
+              </div>
+            </div>
+
+            <div class="card-dark p-7">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="section-label mb-2">Блок 3 · 14:30–16:30</div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Операционные системы</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Автоматизация рутинных процессов. Внедрение KPI для персонала. Построение системы отчётности управляющего.</p>
+              </div>
+              <div class="timeline-item" style="padding-bottom:0;">
+                <div class="timeline-dot"></div>
+                <div class="section-label mb-2">Блок 4 · 17:00–19:00</div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Личный план действий</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Каждый участник составляет план изменений на 30 дней. Разбор кейсов. Сессия вопросов и ответов с тренером.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="py-24 px-6" style="background: linear-gradient(180deg, #0d0a08 0%, #0f0b09 100%);">
+      <div class="max-w-6xl mx-auto">
+
+        <div class="text-center mb-16 reveal">
+          <span class="section-label">После интенсива</span>
+          <h2 class="font-playfair font-bold text-4xl md:text-5xl mt-3 mb-5 gradient-gold">Что вы получите</h2>
+          <p class="text-stone-500 max-w-xl mx-auto">Конкретные инструменты и навыки, которые можно применить в первый же рабочий день после интенсива</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <div class="result-card reveal reveal-delay-1">
+            <div class="flex items-start gap-5">
+              <div class="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, rgba(212,160,23,0.15), rgba(180,97,42,0.1)); border: 1px solid rgba(212,160,23,0.2);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.5">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Система управления</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Готовые стандарты, чек-листы и регламенты, адаптированные под ваш формат заведения. Всё, что нужно для стабильной работы без вашего постоянного присутствия.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-card reveal reveal-delay-2">
+            <div class="flex items-start gap-5">
+              <div class="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, rgba(180,97,42,0.15), rgba(155,58,74,0.1)); border: 1px solid rgba(180,97,42,0.25);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4845a" stroke-width="1.5">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Рост ключевых показателей</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Понимание, как влиять на средний чек, оборот стола и food cost. Участники интенсива в среднем увеличивают выручку на 15–25% в течение 3 месяцев.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-card reveal reveal-delay-3">
+            <div class="flex items-start gap-5">
+              <div class="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, rgba(155,58,74,0.15), rgba(93,16,32,0.1)); border: 1px solid rgba(155,58,74,0.25);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9b3a4a" stroke-width="1.5">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Уверенная команда</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Навыки постановки задач, обратной связи и мотивации персонала. Снижение текучки кадров и конфликтов в коллективе минимум на 40%.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-card reveal reveal-delay-4">
+            <div class="flex items-start gap-5">
+              <div class="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center" style="background: linear-gradient(135deg, rgba(212,160,23,0.1), rgba(212,160,23,0.05)); border: 1px solid rgba(212,160,23,0.2);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 8v4l3 3"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-playfair font-semibold text-xl text-stone-100 mb-2">Личный план на 30 дней</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Каждый уходит с конкретным планом изменений. Чёткие шаги, сроки, инструменты. Поддержка куратора в течение месяца после интенсива.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 reveal">
+          <div class="text-center p-6 rounded-xl" style="border: 1px solid rgba(212,160,23,0.1);">
+            <div class="font-playfair font-bold text-4xl gradient-gold mb-1">200+</div>
+            <div class="text-stone-600 text-sm">Выпускников</div>
+          </div>
+          <div class="text-center p-6 rounded-xl" style="border: 1px solid rgba(212,160,23,0.1);">
+            <div class="font-playfair font-bold text-4xl gradient-gold mb-1">5 лет</div>
+            <div class="text-stone-600 text-sm">Опыта обучения</div>
+          </div>
+          <div class="text-center p-6 rounded-xl" style="border: 1px solid rgba(212,160,23,0.1);">
+            <div class="font-playfair font-bold text-4xl gradient-gold mb-1">16ч</div>
+            <div class="text-stone-600 text-sm">Практики</div>
+          </div>
+          <div class="text-center p-6 rounded-xl" style="border: 1px solid rgba(212,160,23,0.1);">
+            <div class="font-playfair font-bold text-4xl gradient-gold mb-1">98%</div>
+            <div class="text-stone-600 text-sm">Рекомендуют</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRICE -->
+    <section id="price" class="py-24 px-6" style="background: linear-gradient(180deg, #0f0b09 0%, #0d0a08 100%);">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 50%, rgba(212,160,23,0.03), transparent);pointer-events:none;"></div>
+      <div class="max-w-4xl mx-auto relative z-10">
+
+        <div class="text-center mb-12 reveal">
+          <span class="section-label">Инвестиция</span>
+          <h2 class="font-playfair font-bold text-4xl md:text-5xl mt-3 mb-5 gradient-gold">Стоимость участия</h2>
+          <p class="text-stone-500 max-w-md mx-auto">Одно правильное управленческое решение окупает стоимость интенсива за неделю</p>
+        </div>
+
+        <div class="price-card p-10 md:p-14 reveal">
+          <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:1px;background:linear-gradient(90deg,transparent,#d4a017,transparent);"></div>
+
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+
+            <!-- Left: price -->
+            <div>
+              <div class="text-stone-600 text-sm mb-2">Стоимость участия</div>
+              <div class="font-playfair font-bold leading-none mb-1" style="font-size: clamp(48px, 8vw, 80px);">
+                <span class="gradient-shimmer">15 000</span>
+              </div>
+              <div class="text-stone-400 text-xl">сом / участник</div>
+              <div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium" style="background: rgba(155,58,74,0.15); border: 1px solid rgba(155,58,74,0.25); color: #d4845a;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Осталось 8 мест из 15
+              </div>
+            </div>
+
+            <!-- Right: includes -->
+            <div class="flex-1 max-w-xs">
+              <div class="text-stone-400 text-sm font-medium mb-4">Что входит в стоимость:</div>
+              <ul class="space-y-3">
+                <li class="flex items-center gap-3 text-sm text-stone-300">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  16 часов очного обучения
+                </li>
+                <li class="flex items-center gap-3 text-sm text-stone-300">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  Рабочая тетрадь и материалы
+                </li>
+                <li class="flex items-center gap-3 text-sm text-stone-300">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  Готовые шаблоны и чек-листы
+                </li>
+                <li class="flex items-center gap-3 text-sm text-stone-300">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  Кофе-паузы и обеды
+                </li>
+                <li class="flex items-center gap-3 text-sm text-stone-300">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  30 дней поддержки куратора
+                </li>
+                <li class="flex items-center gap-3 text-sm text-stone-300">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  Сертификат участника
+                </li>
+                <li class="flex items-center gap-3 text-sm text-stone-300">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                  Доступ к закрытому чату выпускников
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div class="mt-10 pt-8" style="border-top: 1px solid rgba(212,160,23,0.1);">
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <button class="btn-gold w-full sm:w-auto" style="padding: 18px 48px; font-size: 17px;">
+                Записаться на интенсив
+              </button>
+              <div class="text-stone-600 text-sm text-center sm:text-left">
+                Или напишите нам в WhatsApp —<br>
+                <a href="#" style="color: #d4a017; text-decoration: none;">+996 XXX XXX XXX</a>
+              </div>
+            </div>
+            <p class="text-stone-700 text-xs mt-4">Оплата при регистрации. Возврат 100% если мероприятие отменяется.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background: #080604; border-top: 1px solid rgba(212,160,23,0.08); padding: 60px 24px 32px;">
+      <div class="max-w-6xl mx-auto">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+
+          <!-- Brand -->
+          <div>
+            <div class="font-playfair font-bold text-2xl gradient-gold mb-3">Точка Контроля</div>
+            <p class="text-stone-600 text-sm leading-relaxed mb-4">Практический интенсив для управляющих ресторанов и специалистов индустрии гостеприимства.</p>
+            <div class="section-label" style="color: #d4845a;">HoReCa Академия Кыргызстана</div>
+          </div>
+
+          <!-- Navigation -->
+          <div>
+            <div class="text-stone-400 text-sm font-semibold mb-5 uppercase tracking-wider">Навигация</div>
+            <ul class="space-y-3">
+              <li><a href="#audience" class="text-stone-600 hover:text-gold-400 transition-colors text-sm">Для кого</a></li>
+              <li><a href="#program" class="text-stone-600 hover:text-gold-400 transition-colors text-sm">Программа</a></li>
+              <li><a href="#results" class="text-stone-600 hover:text-gold-400 transition-colors text-sm">Результаты</a></li>
+              <li><a href="#price" class="text-stone-600 hover:text-gold-400 transition-colors text-sm">Стоимость</a></li>
+            </ul>
+          </div>
+
+          <!-- Contacts -->
+          <div>
+            <div class="text-stone-400 text-sm font-semibold mb-5 uppercase tracking-wider">Контакты</div>
+            <ul class="space-y-3">
+              <li class="flex items-center gap-3 text-stone-600 text-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.72 12 19.79 19.79 0 0 1 1.59 3.44 2 2 0 0 1 3.56 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +996 XXX XXX XXX
+              </li>
+              <li class="flex items-center gap-3 text-stone-600 text-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                academy@horeca.kg
+              </li>
+              <li class="flex items-center gap-3 text-stone-600 text-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Бишкек, Кыргызстан
+              </li>
+            </ul>
+
+            <div class="flex gap-4 mt-6">
+              <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center transition-colors" style="border: 1px solid rgba(212,160,23,0.15); color: #d4a017;" onmouseenter="this.style.background='rgba(212,160,23,0.08)'" onmouseleave="this.style.background='transparent'">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-lg flex items-center justify-center transition-colors" style="border: 1px solid rgba(212,160,23,0.15); color: #d4a017;" onmouseenter="this.style.background='rgba(212,160,23,0.08)'" onmouseleave="this.style.background='transparent'">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom bar -->
+        <div style="border-top: 1px solid rgba(212,160,23,0.06); padding-top: 24px;" class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="text-stone-700 text-xs">© 2025 HoReCa Академия Кыргызстана. Все права защищены.</div>
+          <div class="ornament-divider" style="max-width: 200px;">
+            <svg width="16" height="8" viewBox="0 0 16 8" fill="none">
+              <path d="M8 1L9 4L8 7L7 4Z" fill="#d4a017" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="text-stone-700 text-xs">Бишкек, Кыргызстан</div>
+        </div>
+
+      </div>
+    </footer>
+
+    <script>
+      // Scroll reveal
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0 0 -50px 0' });
+
+      reveals.forEach(el => observer.observe(el));
+
+      // Day tabs
+      function switchDay(day) {
+        document.querySelectorAll('.day-tab').forEach((tab, i) => {
+          tab.classList.toggle('active', i + 1 === day);
+        });
+        document.querySelectorAll('.day-content').forEach((content, i) => {
+          content.classList.toggle('active', i + 1 === day);
+        });
+      }
+
+      // Smooth scroll
+      function scrollToSection(id) {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Nav scroll effect
+      window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 50) {
+          nav.style.background = 'rgba(8, 6, 4, 0.95)';
+        } else {
+          nav.style.background = 'rgba(13, 10, 8, 0.85)';
+        }
+      });
+    </script>
+
+  </body>
+</html>
